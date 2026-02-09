@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Readify | Recommend</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .recommend {
+      padding: 6rem 0;
+    }
+
+    .recommend__container {
+      max-width: 700px;
+      margin: auto;
+      background-color: var(--container-color);
+      padding: 3rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .recommend__container h1 {
+      margin-bottom: 0.5rem;
+    }
+
+    .recommend__form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    select, button {
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-color);
+      cursor: pointer;
+    }
+
+    button {
+      background-color: var(--first-color);
+      color: var(--white-color);
+      border: none;
+    }
+
+    #result {
+      margin-top: 1rem;
+      font-weight: var(--font-medium);
+      color: var(--first-color);
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <nav class="nav container">
+    <h2 class="nav__logo">
+      <span class="logo__big">R</span>eadify
+    </h2>
+
+    <ul class="nav__menu" id="nav-menu">
+      <li><a href="index.html" class="nav__link">Home</a></li>
+      <li><a href="books.html" class="nav__link">Books</a></li>
+      <li><a href="tracker.html" class="nav__link">Tracker</a></li>
+      <li><a href="recommend.html" class="nav__link">Recommend</a></li>
+      <li><a href="flow.html" class="nav__link">Flow</a></li>
+      <li><a href="feedback.html" class="nav__link">Feedback</a></li>
+    </ul>
+
+    <div class="nav__toggle" id="nav-toggle">☰</div>
+  </nav>
+
+</header>
+
+<main class="recommend section">
+  <div class="recommend__container">
+
+    <h1>Random Book Recommender</h1>
+    <p>Select your preferences and get a random book suggestion.</p>
+
+    <form id="recommendForm" class="recommend__form">
+      <select id="genre" required>
+        <option value="">Select genre</option>
+        <option>Fantasy</option>
+        <option>Fiction</option>
+        <option>Sci-Fi</option>
+        <option>Self-help</option>
+      </select>
+
+      <select id="length" required>
+        <option value="">Select length</option>
+        <option>Short</option>
+        <option>Medium</option>
+        <option>Long</option>
+      </select>
+
+      <button type="submit">Recommend</button>
+      <button type="button" id="again">Pick Again</button>
+    </form>
+
+    <p id="result"></p>
+
+  </div>
+</main>
+
+<script>
+  const books = [
+    { title: "Harry Potter", genre: "Fantasy", length: "Long" },
+    { title: "1984", genre: "Fiction", length: "Medium" },
+    { title: "Dune", genre: "Sci-Fi", length: "Long" },
+    { title: "Animal Farm", genre: "Fiction", length: "Short" }
+  ];
+
+  let lastFiltered = [];
+
+  function recommendBook() {
+    const genre = document.getElementById("genre").value;
+    const length = document.getElementById("length").value;
+
+    lastFiltered = books.filter(
+      b => b.genre === genre && b.length === length
+    );
+
+    if (lastFiltered.length === 0) {
+      result.textContent = "No match found.";
+      return;
+    }
+
+    const book =
+      lastFiltered[Math.floor(Math.random() * lastFiltered.length)];
+
+    result.textContent = `Recommended: ${book.title}`;
+
+    // Save to reading list
+    const saved = JSON.parse(localStorage.getItem("readingList")) || [];
+    saved.push(book.title);
+    localStorage.setItem("readingList", JSON.stringify(saved));
+  }
+
+  document.getElementById("recommendForm").addEventListener("submit", e => {
+    e.preventDefault();
+    recommendBook();
+  });
+
+  document.getElementById("again").addEventListener("click", recommendBook);
+</script>
+
+</body>
+</html>

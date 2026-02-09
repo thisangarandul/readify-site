@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Readify | Feedback</title>
+
+  <!-- Use same stylesheet as home -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* Page-specific layout only */
+
+    .feedback {
+      padding: 6rem 0;
+    }
+
+    .feedback__container {
+      max-width: 600px;
+      background-color: var(--container-color);
+      border-radius: 16px;
+      padding: 3rem;
+      margin: auto;
+      border: 1px solid var(--border-color);
+    }
+
+    .feedback h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feedback__desc {
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .feedback__form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .feedback__form input,
+    .feedback__form textarea {
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text-color);
+    }
+
+    .feedback__form input::placeholder,
+    .feedback__form textarea::placeholder {
+      color: #777;
+    }
+
+    .feedback__form input:focus,
+    .feedback__form textarea:focus {
+      outline: none;
+      border-color: var(--first-color);
+    }
+
+    .feedback__form button {
+      align-self: flex-start;
+      padding: 0.75rem 1.8rem;
+      background-color: var(--first-color);
+      border: none;
+      border-radius: 8px;
+      font-weight: var(--font-medium);
+      cursor: pointer;
+      color: var(--white-color);
+    }
+
+    #feedbackMsg {
+      margin-top: 1rem;
+      color: var(--first-color);
+      font-size: 0.9rem;
+    }
+
+    /* FAQ */
+
+    .faq {
+      margin-top: 3rem;
+    }
+
+    .faq button {
+      background: none;
+      border: none;
+      color: var(--first-color);
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 0.5rem;
+      padding-left: 0.8rem;
+      border-left: 2px solid var(--first-color);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <nav class="nav container">
+    <h2 class="nav__logo">
+      <span class="logo__big">R</span>eadify
+    </h2>
+    <a href="index.html" class="nav__link">← Back</a>
+  </nav>
+</header>
+
+<main class="feedback section">
+  <div class="feedback__container">
+
+    <h1>Feedback</h1>
+    <p class="feedback__desc">
+      Share your experience and help improve Readify.
+    </p>
+
+    <form id="feedbackForm" class="feedback__form">
+      <input type="text" id="name" placeholder="Full name" required>
+      <input type="email" id="email" placeholder="Email address" required>
+      <textarea id="message" rows="5" placeholder="Your feedback..." required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="feedbackMsg"></p>
+
+    <div class="faq">
+      <h3>FAQ</h3>
+      <button class="faq-btn">Is Readify free?</button>
+      <p class="faq-answer">Yes, Readify is completely free to use.</p>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // Form submission
+  document.getElementById("feedbackForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const feedback = {
+      name: name.value,
+      email: email.value,
+      message: message.value
+    };
+
+    localStorage.setItem("feedback", JSON.stringify(feedback));
+    document.getElementById("feedbackMsg").textContent =
+      "Thank you for your feedback!";
+    e.target.reset();
+  });
+
+  // FAQ toggle
+  document.querySelector(".faq-btn").addEventListener("click", () => {
+    const ans = document.querySelector(".faq-answer");
+    ans.style.display = ans.style.display === "block" ? "none" : "block";
+  });
+</script>
+
+</body>
+</html>

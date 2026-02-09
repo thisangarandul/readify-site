@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Readify — Tracker</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+<header class="header">
+  <nav class="nav container" aria-label="Main navigation">
+    <h2 class="nav__logo">
+      <span class="logo__big">R</span>eadify
+    </h2>
+
+    <ul class="nav__menu" id="nav-menu">
+      <li><a href="index.html" class="nav__link">Home</a></li>
+      <li><a href="books.html" class="nav__link">Books</a></li>
+      <li><a href="tracker.html" class="nav__link">Tracker</a></li>
+      <li><a href="recommend.html" class="nav__link">Recommend</a></li>
+      <li><a href="flow.html" class="nav__link">Flow</a></li>
+      <li><a href="feedback.html" class="nav__link">Feedback</a></li>
+    </ul>
+
+    <div class="nav__toggle" id="nav-toggle">☰</div>
+  </nav>
+</header>
+
+
+<main class="tracker container">
+
+  <!-- INPUT CARD -->
+  <div class="tracker__card tracker__form-card">
+    <h2>Reading Progress</h2>
+
+    <form id="tracker-form">
+      <input type="number" id="total-pages" placeholder="Total pages" required>
+      <input type="number" id="pages-read" placeholder="Pages read" required>
+      <input type="number" id="speed" placeholder="Pages per day" required>
+      <button type="submit">Calculate</button>
+    </form>
+  </div>
+
+  <!-- SCORE CARD -->
+  <div class="tracker__card tracker__score-card">
+    <h3>Progress Score</h3>
+
+    <div class="circle">
+      <span id="score-text">0%</span>
+    </div>
+
+    <p id="days-left">Finish time: –</p>
+  </div>
+
+</main>
+
+<script src="assets/js/tracker.js"></script>
+</body>
+</html>

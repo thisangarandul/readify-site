@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Readify | Flow</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Page-specific styles (kept minimal) -->
+  <style>
+    .flow {
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .flow button {
+      margin: 0.5rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      border: none;
+      background-color: var(--first-color);
+      color: var(--white-color);
+      cursor: pointer;
+    }
+
+    .flow button.outline {
+      background: transparent;
+      border: 1px solid var(--first-color);
+      color: var(--first-color);
+    }
+
+    ul {
+      margin-top: 1rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: var(--container-color);
+      padding: 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    input {
+      padding: 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      margin-right: 0.4rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <nav class="nav container">
+    <h2 class="nav__logo">
+      <span class="logo__big">R</span>eadify
+    </h2>
+
+    <ul class="nav__menu" id="nav-menu">
+      <li><a href="index.html" class="nav__link">Home</a></li>
+      <li><a href="books.html" class="nav__link">Books</a></li>
+      <li><a href="tracker.html" class="nav__link">Tracker</a></li>
+      <li><a href="recommend.html" class="nav__link">Recommend</a></li>
+      <li><a href="flow.html" class="nav__link">Flow</a></li>
+      <li><a href="feedback.html" class="nav__link">Feedback</a></li>
+    </ul>
+
+    <div class="nav__toggle" id="nav-toggle">☰</div>
+  </nav>
+</header>
+
+<main class="flow section">
+  <h1>Reading Flow</h1>
+
+  <h3>Ambient Sounds</h3>
+  <button onclick="playSound('rain')">Rain</button>
+  <button onclick="playSound('forest')">Forest</button>
+  <button onclick="playSound('ocean')">Ocean</button>
+  <button onclick="playSound('fireplace')">Fireplace</button>
+  <br>
+  <button class="outline" onclick="stopSound()">Stop</button>
+  <p id="nowPlaying" style="margin-top: 1rem; font-size: 0.9rem;"></p>
+
+
+  <h3>Completed Books</h3>
+  <input type="text" id="bookInput" placeholder="Book name">
+  <button onclick="addBook()">Add</button>
+
+  <ul id="bookList"></ul>
+</main>
+
+<script> 
+  /* NAV MENU */
+  const navToggle = document.getElementById("nav-toggle");
+  const navMenu = document.getElementById("nav-menu");
+
+  navToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("show-menu");
+  });
+
+  /* AUDIO */
+  let audio = null;
+
+  function playSound(type) {
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+  }
+
+  audio = new Audio(`assets/audio/${type}.mp3`);
+  audio.loop = true;
+  audio.play();
+
+  document.getElementById("nowPlaying").textContent =
+    "Now playing: " + type.charAt(0).toUpperCase() + type.slice(1);
+  }
+
+  function stopSound() {
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+  }
+  document.getElementById("nowPlaying").textContent = "";
+  }
+
+
+  /* COMPLETED BOOKS */
+  const list = document.getElementById("bookList");
+  const stored = JSON.parse(localStorage.getItem("completedBooks")) || [];
+
+  stored.forEach(book => {
+    const li = document.createElement("li");
+    li.textContent = book;
+    list.appendChild(li);
+  });
+
+  function addBook() {
+    const input = document.getElementById("bookInput");
+    if (!input.value.trim()) return;
+
+    const li = document.createElement("li");
+    li.textContent = input.value;
+    list.appendChild(li);
+
+    stored.push(input.value);
+    localStorage.setItem("completedBooks", JSON.stringify(stored));
+    input.value = "";
+  }
+</script>
+
+</body>
+</html>

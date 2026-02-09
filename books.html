@@ -1,0 +1,87 @@
+<!-- ================= books.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Readify — Books</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+
+<body>
+<header class="header">
+<nav class="nav container" aria-label="Main navigation">
+<h2 class="nav__logo"><span class="logo__big">R</span>eadify</h2>
+
+
+<ul class="nav__menu" id="nav-menu">
+<li><a href="index.html" class="nav__link">Home</a></li>
+<li><a href="books.html" class="nav__link">Books</a></li>
+<li><a href="tracker.html" class="nav__link">Tracker</a></li>
+<li><a href="recommend.html" class="nav__link">Recommend</a></li>
+<li><a href="flow.html" class="nav__link">Flow</a></li>
+<li><a href="feedback.html" class="nav__link">Feedback</a></li>
+</ul>
+
+
+<div class="nav__toggle" id="nav-toggle">☰</div>
+</nav>
+</header>
+
+
+<main class="container books">
+<h1 class="books__title">Book Explorer</h1>
+
+
+<div class="books__controls">
+<input type="text" id="search-input" placeholder="Search by title or author..." />
+
+
+<select id="genre-filter">
+<option value="all">All Genres</option>
+<option value="Fantasy">Fantasy</option>
+<option value="Dystopian">Dystopian</option>
+<option value="Action">Action</option>
+<option value="Finance">Finance</option>
+<option value="Fiction">Fiction</option>
+<option value="Self-help">Self-help</option>
+<option value="Adventure">Adventure</option>
+<option value="Dystopian">Distopian</option>
+</select>
+</div>
+
+
+<div id="book-grid" class="books__grid"></div>
+</main>
+
+
+<!-- MODAL -->
+<div id="book-modal" class="modal">
+<div class="modal__content">
+<button id="close-modal" class="modal__close">✖</button>
+
+
+<h2 id="modal-title"></h2>
+<p id="modal-author" class="modal__author"></p>
+<p id="modal-synopsis" class="modal__synopsis"></p>
+
+
+<h3>Sequels / Prequels</h3>
+<ul id="modal-sequels"></ul>
+
+
+<h3 class="modal__ratings-title">Ratings</h3>
+<table class="modal__table">
+<thead>
+<tr><th>Reviewer</th><th>Rating</th></tr>
+</thead>
+<tbody id="modal-ratings"></tbody>
+</table>
+</div>
+</div>
+
+
+<script src="assets/js/books.js"></script>
+</body>
+</html>
